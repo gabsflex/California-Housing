@@ -1,8 +1,8 @@
-﻿# California Housing · Cadrage QUID
+﻿# California Housing · Projet Kaggle
 
 [Compétition Kaggle S3E1](https://www.kaggle.com/competitions/playground-series-s3e1/overview) · [Dictionnaire des données](dictionnaire.md)
 
-**C1 validé · C2 réalisé en local.** La RMSE de référence à battre en C3 est de **1,166009**.
+**C1 à C4 réalisés.** La forêt aléatoire obtient une RMSE locale de **0,693270**. Kaggle a évalué le CSV final après la clôture.
 
 ## Q — Que veut-on prédire et pour quel usage ?
 
@@ -52,7 +52,7 @@ Pour chaque essai, nous noterons les paramètres, la durée, la RMSE et le gain 
 
 ## C2 — Première référence
 
-Le [notebook de l’atelier](notebooks/AML_06_atelier.ipynb) a appris une moyenne de **2,077812** sur les 29 709 lignes d’apprentissage. Sur les 7 428 lignes de validation, la RMSE atteint **1,166009** en 0,078 s pour l’ajustement et la prédiction.
+Le [notebook de l’atelier](notebooks/AML_06_atelier.ipynb) a appris une moyenne de **2,077812** sur les 29 709 lignes d’apprentissage. Sur les 7 428 lignes de validation, la RMSE atteint **1,166009** en 0,034 s pour l’ajustement et la prédiction.
 
 | Coordonnées en validation | Lignes | RMSE |
 |---|---:|---:|
@@ -61,6 +61,24 @@ Le [notebook de l’atelier](notebooks/AML_06_atelier.ipynb) a appris une moyenn
 
 La référence prédit la même valeur partout. Cet écart décrit donc les deux groupes et ne démontre pas un effet de la localisation.
 
-Après réentraînement sur toutes les lignes étiquetées, la moyenne passe à **2,079751**. Le CSV contient 24 759 prédictions identiques aux valeurs d’exemple de Kaggle à la précision numérique près. Colonnes, ordre des identifiants et valeurs ont été vérifiés après relecture. **Aucun dépôt Kaggle effectué.**
+Après réentraînement sur toutes les lignes étiquetées, la moyenne passe à **2,079751**. Le CSV contient 24 759 prédictions identiques aux valeurs d’exemple de Kaggle à la précision numérique près. Colonnes, ordre des identifiants et valeurs ont été vérifiés après relecture. Le CSV de référence a été contrôlé localement. Le dépôt Kaggle porte sur le CSV final de la forêt.
 
-Pour reproduire C2, placer les trois CSV dans `data/playground-series-s3e1/` et exécuter le notebook dans l’ordre avec Python, pandas, NumPy, scikit-learn et IPython. Le dossier `runs/C2/` contient le [journal](runs/C2/reference.json), les [scores](runs/C2/experiences.csv), les indices et `submission_reference.csv`. Les données, les indices et le CSV de soumission restent locaux.
+Pour reproduire C2, placer les trois CSV dans `data/playground-series-s3e1/` et exécuter le notebook dans l’ordre avec Python, pandas, NumPy, scikit-learn, Matplotlib et IPython. Le dossier `runs/C2/` contient le [journal](runs/C2/reference.json), les [scores](runs/C2/experiences.csv), les indices et `submission_reference.csv`. Les données, les indices et le CSV de soumission restent locaux.
+
+## C3 — Comparaison sur la validation locale
+
+| Modèle | RMSE |
+|---|---:|
+| Moyenne de référence | 1,166009 |
+| Ridge | 0,748152 |
+| Forêt aléatoire | **0,693270** |
+
+Les deux candidats utilisent les huit variables. La forêt réduit la RMSE de 7,3 % par rapport à Ridge. Elle obtient également le meilleur résultat sur les paires de coordonnées déjà connues et sur les paires inédites. Voir le [détail des scores](runs/C3/comparaison.csv).
+
+**Hypothèse à tester.** La latitude et la longitude améliorent les prédictions de la forêt. Pour mesurer leur apport, comparer la même forêt avec et sans ces deux variables sur les mêmes lignes, avec les mêmes réglages.
+
+## C4 — Réentraînement et soumission
+
+La forêt a été réentraînée sur les 37 137 lignes du train. Le notebook génère `runs/C4/submission_final.csv` avec 24 759 prédictions et vérifie les colonnes, l’ordre des identifiants et les valeurs après relecture. Le CSV est généré localement.
+
+Kaggle a évalué le dépôt après la clôture. La **RMSE publique est de 0,67078** et la **RMSE privée de 0,67246**. La [présentation de soutenance](presentation/California-Housing-Soutenance-QUID.pptx) contient la capture du dépôt.
