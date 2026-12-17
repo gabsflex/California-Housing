@@ -1,0 +1,41 @@
+{
+  "competition": "playground-series-s3e1",
+  "quid": {
+    "question": "Estimer la valeur médiane des logements par zone.",
+    "univers": "Observations de même distribution, sans chronologie. Des coordonnées peuvent se répéter.",
+    "indicateurs": "RMSE locale et moyenne constante.",
+    "decision": "Comparer trois candidats sur la même validation et minimiser la RMSE."
+  },
+  "graine": 42,
+  "validation": 0.2,
+  "modele": "DummyRegressor(mean)",
+  "moyenne_locale": 2.077811515365714,
+  "moyenne_finale": 2.0797512502356144,
+  "resultats": [
+    {
+      "essai": "reference",
+      "metrique": "rmse",
+      "score_local": 1.1660089466752357,
+      "secondes_fit_et_prediction": 0.07792539999354631,
+      "protocole": "724d50a5bec9f9fbe98c401a803314725c25da112fee5e53f3b43e60ebd6387e"
+    }
+  ],
+  "groupes": [
+    {
+      "coordonnees": "Connues",
+      "lignes": 5692,
+      "rmse": 1.1478959267220628
+    },
+    {
+      "coordonnees": "Inédites",
+      "lignes": 1736,
+      "rmse": 1.223518437818458
+    }
+  ],
+  "sha256": "d6503998ec1b635246fd5e0e711294a6e7c2abd4db916aa3eba0ea8cb0dbaf63",
+  "versions": [
+    "3.14.7",
+    "3.0.6",
+    "1.9.1"
+  ]
+}

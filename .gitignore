@@ -1,0 +1,4 @@
+/data/
+.ipynb_checkpoints/
+/runs/**/*.npz
+/runs/**/submission*.csv
