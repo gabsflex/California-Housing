@@ -16,7 +16,21 @@
       "essai": "reference",
       "metrique": "rmse",
       "score_local": 1.1660089466752357,
-      "secondes_fit_et_prediction": 0.03407809999771416,
+      "secondes_fit_et_prediction": 0.34113450000586454,
+      "protocole": "cf878dce54cf7f18e40fa3e4ad88bfd69ce80a6e01c2779ce3f82b0a9f071110"
+    },
+    {
+      "essai": "lineaire",
+      "metrique": "rmse",
+      "score_local": 0.748151757282816,
+      "secondes_fit_et_prediction": 0.05603930000506807,
+      "protocole": "cf878dce54cf7f18e40fa3e4ad88bfd69ce80a6e01c2779ce3f82b0a9f071110"
+    },
+    {
+      "essai": "foret",
+      "metrique": "rmse",
+      "score_local": 0.693270150876012,
+      "secondes_fit_et_prediction": 6.545272200004547,
       "protocole": "cf878dce54cf7f18e40fa3e4ad88bfd69ce80a6e01c2779ce3f82b0a9f071110"
     }
   ],
@@ -34,7 +48,7 @@
   ],
   "sha256": "d6503998ec1b635246fd5e0e711294a6e7c2abd4db916aa3eba0ea8cb0dbaf63",
   "versions": [
-    "3.13.14",
+    "3.14.7",
     "3.1.2",
     "1.10.0"
   ]
